@@ -1,0 +1,11 @@
+{
+  "name": "blog-platform-with-comments",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A simple full-stack blogging platform with auth, posts, and comments.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  }
+}

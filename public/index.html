@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notedown Blog</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <aside class="hero-panel">
+        <div class="brand-mark">ND</div>
+        <p class="eyebrow">Blog platform with comments</p>
+        <h1>Write stories. Build a community. Keep the conversation going.</h1>
+        <p class="hero-copy">
+          Notedown pairs a clean publishing flow with authenticated comments, post management, and a lightweight
+          REST API.
+        </p>
+
+        <section class="stat-row" aria-label="Platform highlights">
+          <div class="stat-card">
+            <span>Auth</span>
+            <strong>Secure sign in</strong>
+          </div>
+          <div class="stat-card">
+            <span>Content</span>
+            <strong>Create and edit posts</strong>
+          </div>
+          <div class="stat-card">
+            <span>Community</span>
+            <strong>Threaded comments</strong>
+          </div>
+        </section>
+      </aside>
+
+      <main class="app-panel">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Workspace</p>
+            <h2>Blog dashboard</h2>
+          </div>
+          <div id="sessionChip" class="session-chip">Signed out</div>
+        </header>
+
+        <section class="auth-grid">
+          <div class="card auth-card">
+            <div class="tabs">
+              <button class="tab is-active" data-tab="login">Log in</button>
+              <button class="tab" data-tab="register">Register</button>
+            </div>
+
+            <form id="loginForm" class="form-stack">
+              <label>
+                <span>Email</span>
+                <input name="email" type="email" placeholder="writer@example.com" required />
+              </label>
+              <label>
+                <span>Password</span>
+                <input name="password" type="password" placeholder="••••••••" required />
+              </label>
+              <button class="primary-btn" type="submit">Sign in</button>
+            </form>
+
+            <form id="registerForm" class="form-stack is-hidden">
+              <label>
+                <span>Name</span>
+                <input name="name" type="text" placeholder="Avery Stone" required />
+              </label>
+              <label>
+                <span>Email</span>
+                <input name="email" type="email" placeholder="avery@example.com" required />
+              </label>
+              <label>
+                <span>Password</span>
+                <input name="password" type="password" placeholder="At least 6 characters" required />
+              </label>
+              <button class="primary-btn" type="submit">Create account</button>
+            </form>
+          </div>
+
+          <div class="card composer-card">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">New post</p>
+                <h3>Publish something worth reading</h3>
+              </div>
+              <button id="logoutBtn" class="ghost-btn" type="button">Sign out</button>
+            </div>
+            <form id="postForm" class="form-stack">
+              <input type="hidden" name="postId" />
+              <label>
+                <span>Title</span>
+                <input name="title" type="text" placeholder="The quiet art of shipping" required />
+              </label>
+              <label>
+                <span>Content</span>
+                <textarea name="content" rows="8" placeholder="Write your post here..." required></textarea>
+              </label>
+              <button class="primary-btn" type="submit">Publish post</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="posts-section">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Feed</p>
+              <h3>Latest posts</h3>
+            </div>
+            <button id="refreshBtn" class="ghost-btn" type="button">Refresh</button>
+          </div>
+          <div id="postsGrid" class="posts-grid"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="postDialog" class="post-dialog">
+      <form method="dialog" class="dialog-shell">
+        <button class="dialog-close" value="cancel" aria-label="Close">×</button>
+      </form>
+      <div class="dialog-body">
+        <article>
+          <p id="detailMeta" class="eyebrow"></p>
+          <h3 id="detailTitle"></h3>
+          <p id="detailContent" class="detail-content"></p>
+        </article>
+
+        <section class="comment-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Comments</p>
+              <h4>Join the discussion</h4>
+            </div>
+            <button id="editBtn" class="ghost-btn" type="button">Edit post</button>
+          </div>
+
+          <form id="commentForm" class="comment-form">
+            <textarea name="body" rows="3" placeholder="Write a thoughtful comment..." required></textarea>
+            <button class="primary-btn" type="submit">Add comment</button>
+          </form>
+
+          <div id="commentsList" class="comments-list"></div>
+        </section>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

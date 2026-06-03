@@ -1,0 +1,14 @@
+{
+  "users": [
+    {
+      "id": "de564413-091d-49be-8e75-bf77be9bef24",
+      "name": "xv",
+      "email": "xv@gmail.com",
+      "passwordSalt": "852988b38f9e4eee58db2893510d6b08",
+      "passwordHash": "391892022011a7f6ce7740189ee09fd3732d6a73a67f36174441f6fd7d69cf1852909bb19b9c23dd1f39ca41e01bc5793552ca3ea1977106291bac80eb629365",
+      "createdAt": "2026-06-03T10:29:44.566Z"
+    }
+  ],
+  "posts": [],
+  "comments": []
+}
